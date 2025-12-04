@@ -1,9 +1,3 @@
-#!/usr/bin/env python3
-"""
-检查SciSciNet数据集的列名
-快速扫描所有数据文件并显示列名
-"""
-
 import os
 import sys
 import pandas as pd
@@ -43,7 +37,7 @@ def scan_data_directory(data_dir):
     """扫描数据目录，检查所有文件的列名"""
 
     if not os.path.exists(data_dir):
-        print(f"❌ 目录不存在: {data_dir}")
+        print(f"目录不存在: {data_dir}")
         return
 
     print("=" * 80)
@@ -62,7 +56,7 @@ def scan_data_directory(data_dir):
     files = sorted(set(files))  # 去重并排序
 
     if not files:
-        print(f"❌ 未找到数据文件 (.parquet, .tsv, .csv)")
+        print(f"未找到数据文件 (.parquet, .tsv, .csv)")
         return
 
     print(f"\n找到 {len(files)} 个数据文件\n")
@@ -89,14 +83,14 @@ def scan_data_directory(data_dir):
             columns, error = check_csv_columns(file_path, sep)
 
         if error:
-            print(f"❌ 读取失败: {error}")
+            print(f"读取失败: {error}")
         elif columns:
             print(f"\n列数: {len(columns)}")
             print(f"\n列名:")
             for j, col in enumerate(columns, 1):
                 print(f"  {j:3d}. {col}")
         else:
-            print(f"⚠️  无法读取列名")
+            print(f"无法读取列名")
 
     print("\n" + "=" * 80)
     print("扫描完成！")
